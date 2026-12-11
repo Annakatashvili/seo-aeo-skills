@@ -10,7 +10,7 @@ They are built for agencies, consultants, in-house marketers and site owners. Th
 | [`seo-aeo-fix`](skills/seo-aeo-fix/) | Implements the developer-owned findings in a code repository: on a branch, in non-overlapping packages, with an approval gate before anything ships, then verifies on the live site. | Yes |
 | [`aeo-page-optimizer`](skills/aeo-page-optimizer/) | Reviews and rewrites one page so it is specific, answer-first and quotable. Marks every fact it cannot verify instead of inventing it. | No |
 
-See [`examples/report.example.html`](examples/report.example.html) for a report of a fictional site.
+**[View a sample report](https://annakatashvili.github.io/seo-aeo-skills/examples/report.example.html)** for a fictional site ([source](examples/report.example.html), [fix list](examples/handoff.example.md)).
 
 ## What makes this different
 
