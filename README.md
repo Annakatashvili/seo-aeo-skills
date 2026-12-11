@@ -6,11 +6,11 @@ They are built for agencies, consultants, in-house marketers and site owners. Th
 
 | Skill | What it does | Needs code access |
 |---|---|---|
-| [`seo-aeo-audit`](skills/seo-aeo-audit/) | Crawls the live site, grades 38 checks across 8 themes, and writes a scored HTML report plus a fix list split between the developer and the site owner. Re-audit mode tracks what was fixed or regressed. | No |
-| [`seo-aeo-fix`](skills/seo-aeo-fix/) | Implements the developer-owned findings in a code repository: on a branch, in non-overlapping packages, with an approval gate before anything ships, then verifies on the live site. | Yes |
-| [`aeo-page-optimizer`](skills/aeo-page-optimizer/) | Reviews and rewrites one page so it is specific, answer-first and quotable. Marks every fact it cannot verify instead of inventing it. | No |
+| [`seo-aeo-audit`](https://github.com/Annakatashvili/seo-aeo-skills/tree/main/skills/seo-aeo-audit/) | Crawls the live site, grades 38 checks across 8 themes, and writes a scored HTML report plus a fix list split between the developer and the site owner. Re-audit mode tracks what was fixed or regressed. | No |
+| [`seo-aeo-fix`](https://github.com/Annakatashvili/seo-aeo-skills/tree/main/skills/seo-aeo-fix/) | Implements the developer-owned findings in a code repository: on a branch, in non-overlapping packages, with an approval gate before anything ships, then verifies on the live site. | Yes |
+| [`aeo-page-optimizer`](https://github.com/Annakatashvili/seo-aeo-skills/tree/main/skills/aeo-page-optimizer/) | Reviews and rewrites one page so it is specific, answer-first and quotable. Marks every fact it cannot verify instead of inventing it. | No |
 
-**[View a sample report](https://annakatashvili.github.io/seo-aeo-skills/examples/report.example.html)** for a fictional site ([source](examples/report.example.html), [fix list](examples/handoff.example.md)).
+**[View a sample report](https://annakatashvili.github.io/seo-aeo-skills/examples/report.example.html)** for a fictional site ([source](https://github.com/Annakatashvili/seo-aeo-skills/blob/main/examples/report.example.html), [fix list](examples/handoff.example.md)).
 
 ## What makes this different
 
@@ -79,7 +79,7 @@ python3 skills/seo-aeo-audit/scripts/report.py findings.json --out report.html -
 | G · International (conditional) | hreflang, html lang, crawlable language versions |
 | M · Measurement | analytics with AI referrers, conversions tracked by channel |
 
-Full tests and pass bars: [`skills/seo-aeo-audit/references/checks.md`](skills/seo-aeo-audit/references/checks.md).
+Full tests and pass bars: [`skills/seo-aeo-audit/references/checks.md`](https://github.com/Annakatashvili/seo-aeo-skills/blob/main/skills/seo-aeo-audit/references/checks.md).
 
 ## Limits
 
@@ -90,7 +90,7 @@ Full tests and pass bars: [`skills/seo-aeo-audit/references/checks.md`](skills/s
 
 ## Contributing
 
-Issues and pull requests are welcome, especially platform notes, new checks with a source for their evidence level, and test fixtures. See [CONTRIBUTING.md](CONTRIBUTING.md). Run the tests with `python3 -m unittest discover tests`.
+Issues and pull requests are welcome, especially platform notes, new checks with a source for their evidence level, and test fixtures. See [CONTRIBUTING.md](https://github.com/Annakatashvili/seo-aeo-skills/blob/main/CONTRIBUTING.md). Run the tests with `python3 -m unittest discover tests`.
 
 ## Acknowledgements
 
@@ -98,4 +98,4 @@ The problem → principle → fix report format and the owner split were inspire
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/Annakatashvili/seo-aeo-skills/blob/main/LICENSE).
