@@ -1,0 +1,136 @@
+{
+  "site": "https://www.example-studio.test",
+  "date": "2026-12-11",
+  "mode": "audit",
+  "platform": "WordPress with a third-party booking engine",
+  "prepared_by": "Your Agency Name",
+  "language": "en",
+  "summary": "A fictional example. The site is crawlable and mostly consistent, but one language version is invisible to crawlers that do not run JavaScript, its hreflang links do not point back, and an AI search crawler is blocked in robots.txt. Fixing those three items is most of the gain.",
+  "before_you_start": "Take a full backup of the site and the database before the developer starts.",
+  "previous": null,
+  "checks": [
+    {"id": "I1", "result": "pass", "note": "robots.txt loads, 138 bytes, lists the sitemap."},
+    {"id": "I2", "result": "fail", "note": "PerplexityBot disallowed in robots.txt. GPTBot (training) also blocked: recorded as a decision, not scored."},
+    {"id": "I3", "result": "partial", "note": "1 of 5 sitemap URLs returns 404; 1 entry has no lastmod."},
+    {"id": "I4", "result": "fail", "note": "/thin.html returns 200 with a 'page not found' message (soft 404)."},
+    {"id": "I5", "result": "fail", "note": "/ka/rooms.html has 0 words in raw HTML; text is injected by JavaScript."},
+    {"id": "I6", "result": "unconfirmed", "note": "Needs the owner's Search Console and Bing Webmaster Tools logins."},
+    {"id": "I7", "result": "fail", "note": "No IndexNow key file or plugin found."},
+    {"id": "U1", "result": "pass", "note": "http and apex redirect to https://www in one 301 hop."},
+    {"id": "U2", "result": "partial", "note": "1 canonical carries ?ref=nav; 1 page has none."},
+    {"id": "U3", "result": "na", "note": "No previous sitemap supplied; first audit."},
+    {"id": "U4", "result": "pass", "note": "Trailing-slash and uppercase variants redirect to the canonical form."},
+    {"id": "U5", "result": "partial", "note": "Booking engine subdomain is indexable; it carries no noindex."},
+    {"id": "U6", "result": "pass", "note": ""},
+    {"id": "P1", "result": "partial", "note": "Two pages share the title 'Rooms'."},
+    {"id": "P2", "result": "partial", "note": "2 of 4 pages missing a description; 1 equals its title."},
+    {"id": "P3", "result": "partial", "note": "2 pages have two or zero H1s."},
+    {"id": "P4", "result": "partial", "note": "3 dead-end pages with 2 or fewer internal links out."},
+    {"id": "P5", "result": "partial", "note": "Thin offers page."},
+    {"id": "P6", "result": "partial", "note": "1 of 2 images has no alt."},
+    {"id": "P7", "result": "fail", "note": "3 of 4 pages have no og:image."},
+    {"id": "P8", "result": "pass", "note": ""},
+    {"id": "S1", "result": "pass", "note": "Hotel entity with logo, address and sameAs on the homepage."},
+    {"id": "S2", "result": "partial", "note": "No schema on room pages."},
+    {"id": "S3", "result": "fail", "note": "BreadcrumbList block on the homepage is invalid JSON."},
+    {"id": "S4", "result": "unconfirmed", "note": "Compare the address and phone on the Google Business Profile with the site."},
+    {"id": "A1", "result": "pass", "note": "Homepage hero names what, where and for whom in the first sentence."},
+    {"id": "A2", "result": "partial", "note": "Contact page exists; no About page."},
+    {"id": "A3", "result": "partial", "note": "Room pages give no sizes, bed types or policies."},
+    {"id": "A4", "result": "partial", "note": "One guest question answered on the homepage; room pages answer none."},
+    {"id": "A5", "result": "pass", "note": ""},
+    {"id": "X1", "result": "unconfirmed", "note": "PageSpeed API quota exceeded this run; check pagespeed.web.dev."},
+    {"id": "X2", "result": "partial", "note": "3 pages have no viewport meta tag."},
+    {"id": "X3", "result": "pass", "note": "Valid certificate; no mixed content found."},
+    {"id": "G1", "result": "fail", "note": "/en/rooms links to /ka/rooms, no return link; invalid code 'english'; no x-default."},
+    {"id": "G2", "result": "partial", "note": "/ka/rooms has no html lang."},
+    {"id": "G3", "result": "pass", "note": "No IP-based redirects observed."},
+    {"id": "M1", "result": "unconfirmed", "note": "Analytics tag present; ask whether AI referrers have their own channel group."},
+    {"id": "M2", "result": "unconfirmed", "note": "Booking confirmations happen on the booking engine domain; cross-domain tracking not verified."}
+  ],
+  "findings": [
+    {
+      "title": "The Georgian rooms page is empty for crawlers that do not run JavaScript",
+      "checks": ["I5"], "severity": "critical", "owner": "developer", "effort": "M", "status": "new",
+      "evidence": ["/ka/rooms.html: 0 words in raw HTML vs full text in the browser"],
+      "why": "Many AI crawlers read only the HTML the server sends. If the text is added later by a script, they see an empty page and cannot quote it.",
+      "where": "The page template or plugin that renders /ka/ pages client-side.",
+      "fix_prompt": "Make /ka/rooms.html render its full text on the server. Done when `curl -s <url>` shows the room descriptions in the HTML.",
+      "verify": "Raw HTML word count above 150 on the live URL."
+    },
+    {
+      "title": "hreflang links between language versions are one-way and use an invalid code",
+      "checks": ["G1", "G2"], "severity": "critical", "owner": "developer", "effort": "S", "status": "new",
+      "evidence": ["/en/rooms.html lists /ka/rooms.html, which does not link back", "hreflang='english' is not a valid code", "No x-default on any page", "/ka/rooms.html has no html lang"],
+      "why": "Search engines ignore hreflang pairs that do not confirm each other, so the wrong language can rank in each market.",
+      "where": "Multilingual plugin settings or the head template.",
+      "steps": ["Give every language version a full set of alternates, including itself.", "Use ISO codes: en, ka (add a region only if you target one).", "Add x-default pointing to the language-selector or main version.", "Set html lang on every page to match."],
+      "verify": "The crawl reports zero hreflang issues."
+    },
+    {
+      "title": "PerplexityBot is blocked in robots.txt",
+      "checks": ["I2"], "severity": "critical", "owner": "decision", "effort": "S", "status": "new",
+      "evidence": ["robots.txt: User-agent: PerplexityBot / Disallow: /"],
+      "why": "Perplexity fetches pages with this crawler to build its answers. Blocking it removes the site from those answers. Blocking training crawlers such as GPTBot is a separate choice.",
+      "steps": ["Decide: should the site appear in Perplexity answers?", "If yes, ask the developer to remove the PerplexityBot block.", "Keep or remove the GPTBot block as a separate decision; it affects model training, not ChatGPT search."],
+      "verify": "robots.txt allows PerplexityBot."
+    },
+    {
+      "title": "A 'page not found' page answers 200 and sits in the sitemap",
+      "checks": ["I4", "I3", "P5"], "severity": "critical", "owner": "developer", "effort": "S", "status": "new",
+      "evidence": ["/thin.html: status 200, title 'Page not found'", "/missing.html in the sitemap returns 404"],
+      "why": "Search engines treat error pages that claim success as low-quality content, and dead sitemap entries teach them to trust the sitemap less.",
+      "fix_prompt": "Return a real 404 (or 410) for /thin.html, or redirect it with a 301 to the offers page. Remove /missing.html and /thin.html from the sitemap.",
+      "verify": "Every sitemap URL returns 200 and is indexable."
+    },
+    {
+      "title": "Search Console, Bing Webmaster Tools and IndexNow are not confirmed",
+      "checks": ["I6", "I7"], "severity": "important", "owner": "site-owner", "effort": "S", "status": "new",
+      "evidence": ["No access to either dashboard during the audit", "No IndexNow key file at the site root"],
+      "why": "These are the only first-party views of what Google and Bing indexed. Bing's index also feeds ChatGPT search and Copilot.",
+      "steps": ["Open search.google.com/search-console, confirm the Domain property exists, and submit /sitemap.xml under Sitemaps.", "Open bing.com/webmasters, choose Import from Google Search Console, and confirm the sitemap shows.", "Install an IndexNow plugin (or ask the developer) so changed URLs are sent to Bing on publish."],
+      "verify": "Both dashboards show the sitemap as 'Success'."
+    },
+    {
+      "title": "Titles, descriptions and headings are missing or repeated on 3 of 4 pages",
+      "checks": ["P1", "P2", "P3", "U2", "P7", "X2"], "severity": "important", "owner": "developer", "effort": "M", "status": "new",
+      "evidence": ["Two pages titled 'Rooms'", "2 pages without a meta description", "2 pages with 0 or 2 H1s", "Canonical with ?ref=nav on /en/rooms.html", "3 pages without og:image or viewport"],
+      "why": "Titles and descriptions are the search result itself. When they repeat, engines cannot tell pages apart and rewrite them, usually worse.",
+      "fix_prompt": "In the SEO plugin, set a unique title and 70-160 character description for each page. Fix the theme so each page has exactly one H1, a self-referencing canonical without query strings, og:image and a viewport meta tag.",
+      "verify": "The crawl summary shows zero duplicates and zero missing fields."
+    },
+    {
+      "title": "Structured data is broken on the homepage and missing on room pages",
+      "checks": ["S3", "S2", "P6"], "severity": "important", "owner": "developer", "effort": "S", "status": "new",
+      "evidence": ["Homepage BreadcrumbList block fails to parse", "Room pages carry no JSON-LD", "1 of 2 homepage images has no alt text"],
+      "why": "Markup that does not parse is ignored. Page-level schema tells engines what each page is, and alt text is the only way they know what an image shows.",
+      "fix_prompt": "Fix the invalid BreadcrumbList JSON-LD in the homepage head. Add HotelRoom or Product markup with name, description, image and occupancy to each room page, matching the visible text. Add descriptive alt text to content images.",
+      "verify": "Rich Results Test and validator.schema.org show no errors on the homepage and one room page."
+    },
+    {
+      "title": "The booking engine subdomain can be indexed",
+      "checks": ["U5"], "severity": "important", "owner": "site-owner", "effort": "S", "status": "new",
+      "evidence": ["booking subdomain returns 200 with no noindex and no robots.txt block"],
+      "why": "Booking-step pages have nothing to rank and can compete with the main site for the brand name.",
+      "steps": ["Ask the booking engine provider to add noindex (meta or X-Robots-Tag) to all booking-step pages.", "Keep the main site's links to the booking engine as they are."],
+      "verify": "The crawl's extra-host check reports the booking URL as not indexable."
+    },
+    {
+      "title": "Room pages do not answer the questions guests ask before booking",
+      "checks": ["A2", "A3", "A4", "P4"], "severity": "important", "owner": "site-owner", "effort": "M", "status": "new",
+      "evidence": ["Room pages under 50 words with no sizes, bed types or policies", "No About page", "3 dead-end pages"],
+      "why": "Search engines and AI tools quote pages that state facts plainly. A page that only says 'Rooms' gives them nothing to quote and no reason to send visitors.",
+      "steps": ["List the 5 questions guests ask most often (size, beds, view, cancellation, breakfast).", "Answer each in one or two sentences on the room page, with real numbers.", "Add an About page naming who runs the property.", "Link each room page to the other rooms and the booking page."],
+      "verify": "Each room page has more than 150 words of specific text and at least 3 internal links."
+    }
+  ],
+  "strengths": ["One host, one redirect hop.", "Valid Hotel entity with logo and sameAs on the homepage.", "Homepage opens with a direct, specific answer."],
+  "page_rules": ["Unique title and 70-160 character description before publishing.", "Exactly one H1; first paragraph answers the page's main question.", "Every language version linked with reciprocal hreflang.", "Room and service pages state sizes, prices or ranges, and policies in text."],
+  "experimental": [
+    {"id": "E1", "status": "llms.txt present (1 line); llms-full.txt missing"},
+    {"id": "E3", "status": "No FAQPage markup"},
+    {"id": "E4", "status": "100% of H2s are questions on crawled pages"}
+  ],
+  "limits": ["Raw-HTML crawl of 5 URLs from the sitemap; JavaScript rendering checked by hand on the sample pages.", "Core Web Vitals not measured this run (API quota)."],
+  "next_audit": "2026-12-18"
+}

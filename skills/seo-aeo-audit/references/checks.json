@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "severity_points": {"critical": 3, "important": 2, "polish": 1},
+  "result_factor": {"pass": 1.0, "partial": 0.5, "fail": 0.0},
+  "grade_bands": [[90, "A"], [80, "B"], [70, "C"], [60, "D"], [0, "F"]],
+  "themes": {
+    "I": "Crawling and indexing",
+    "U": "One URL per page",
+    "P": "Page signals",
+    "S": "Structured data and entities",
+    "A": "Answer readiness",
+    "X": "Speed, mobile and security",
+    "G": "International",
+    "M": "Measurement"
+  },
+  "checks": [
+    {"id": "I1", "theme": "I", "name": "robots.txt loads and does not block important pages", "severity": "critical", "evidence": "documented"},
+    {"id": "I2", "theme": "I", "name": "Search and AI-search crawlers can reach the site", "severity": "critical", "evidence": "documented"},
+    {"id": "I3", "theme": "I", "name": "XML sitemap lists only live, indexable, canonical URLs", "severity": "critical", "evidence": "documented"},
+    {"id": "I4", "theme": "I", "name": "No accidental noindex, error pages or soft 404s", "severity": "critical", "evidence": "documented"},
+    {"id": "I5", "theme": "I", "name": "Main content is in the server HTML", "severity": "critical", "evidence": "documented"},
+    {"id": "I6", "theme": "I", "name": "Google Search Console and Bing Webmaster Tools verified, sitemap submitted", "severity": "important", "evidence": "documented"},
+    {"id": "I7", "theme": "I", "name": "IndexNow notifies Bing of changes", "severity": "polish", "evidence": "documented"},
+
+    {"id": "U1", "theme": "U", "name": "One host and HTTPS, every variant redirects in one hop", "severity": "critical", "evidence": "documented"},
+    {"id": "U2", "theme": "U", "name": "Self-referencing absolute canonical on every indexable page", "severity": "critical", "evidence": "documented"},
+    {"id": "U3", "theme": "U", "name": "Permanent redirects, no chains, old URLs do not 404", "severity": "important", "evidence": "documented"},
+    {"id": "U4", "theme": "U", "name": "Parameters, trailing slashes and case do not create duplicates", "severity": "important", "evidence": "documented"},
+    {"id": "U5", "theme": "U", "name": "App, login, staging and booking subdomains kept out of the index", "severity": "important", "evidence": "documented", "conditional": "the site has such hosts"},
+    {"id": "U6", "theme": "U", "name": "og:url matches the canonical", "severity": "polish", "evidence": "consensus"},
+
+    {"id": "P1", "theme": "P", "name": "Unique, descriptive titles", "severity": "important", "evidence": "documented"},
+    {"id": "P2", "theme": "P", "name": "Unique meta descriptions that summarise the page", "severity": "important", "evidence": "documented"},
+    {"id": "P3", "theme": "P", "name": "One H1 and a logical heading outline", "severity": "important", "evidence": "consensus"},
+    {"id": "P4", "theme": "P", "name": "Internal links: no orphans, no dead ends, key pages close to home", "severity": "important", "evidence": "documented"},
+    {"id": "P5", "theme": "P", "name": "Thin and near-duplicate pages filled, merged or noindexed", "severity": "important", "evidence": "documented"},
+    {"id": "P6", "theme": "P", "name": "Descriptive alt text on content images", "severity": "polish", "evidence": "documented"},
+    {"id": "P7", "theme": "P", "name": "Page-specific social preview (og:title, og:description, og:image)", "severity": "polish", "evidence": "consensus"},
+    {"id": "P8", "theme": "P", "name": "Short, readable URLs", "severity": "polish", "evidence": "documented"},
+
+    {"id": "S1", "theme": "S", "name": "Organization, LocalBusiness or Person entity with logo, contact and sameAs", "severity": "important", "evidence": "documented"},
+    {"id": "S2", "theme": "S", "name": "Page-type schema that matches the visible content", "severity": "important", "evidence": "documented"},
+    {"id": "S3", "theme": "S", "name": "All JSON-LD parses and validates", "severity": "important", "evidence": "documented"},
+    {"id": "S4", "theme": "S", "name": "Entity facts (name, address, phone, prices, hours) consistent everywhere", "severity": "important", "evidence": "consensus"},
+
+    {"id": "A1", "theme": "A", "name": "Direct answer first under the H1 and key headings", "severity": "important", "evidence": "consensus"},
+    {"id": "A2", "theme": "A", "name": "Visible author or company, dates, About and Contact pages", "severity": "important", "evidence": "documented"},
+    {"id": "A3", "theme": "A", "name": "Specific, sourced claims and first-hand detail", "severity": "important", "evidence": "consensus"},
+    {"id": "A4", "theme": "A", "name": "Real customer questions answered on the page", "severity": "important", "evidence": "consensus"},
+    {"id": "A5", "theme": "A", "name": "Content in self-contained chunks: descriptive headings, lists, tables", "severity": "polish", "evidence": "consensus"},
+
+    {"id": "X1", "theme": "X", "name": "Core Web Vitals in the good range on mobile", "severity": "important", "evidence": "documented"},
+    {"id": "X2", "theme": "X", "name": "Mobile-ready layout (viewport, tap targets, no horizontal scroll)", "severity": "important", "evidence": "documented"},
+    {"id": "X3", "theme": "X", "name": "HTTPS everywhere, valid certificate, no mixed content", "severity": "important", "evidence": "documented"},
+
+    {"id": "G1", "theme": "G", "name": "hreflang: valid codes, self-reference, return links, x-default", "severity": "critical", "evidence": "documented", "conditional": "the site has more than one language or region"},
+    {"id": "G2", "theme": "G", "name": "html lang matches each page's language", "severity": "important", "evidence": "consensus", "conditional": "the site has more than one language or region"},
+    {"id": "G3", "theme": "G", "name": "Every language version is crawlable: no forced IP or browser-language redirects", "severity": "important", "evidence": "documented", "conditional": "the site has more than one language or region"},
+
+    {"id": "M1", "theme": "M", "name": "Analytics on every page, with AI referrers visible", "severity": "important", "evidence": "consensus"},
+    {"id": "M2", "theme": "M", "name": "Key conversions tracked and attributed by channel", "severity": "important", "evidence": "consensus"}
+  ],
+  "experimental": [
+    {"id": "E1", "name": "llms.txt / llms-full.txt", "note": "Unofficial proposal. No major search or answer engine has confirmed using it as a ranking or citation signal. Cheap to add; report, do not score."},
+    {"id": "E2", "name": "Markdown mirrors of pages", "note": "Some agents read them; no confirmed engine-level effect."},
+    {"id": "E3", "name": "FAQPage / HowTo markup", "note": "Google limited FAQ rich results to a small set of authoritative sites in 2023 and retired HowTo rich results. The visible Q&A content is what matters (scored in A4)."},
+    {"id": "E4", "name": "Question-phrased H2 headings", "note": "Plausible for matching conversational queries; no controlled evidence. Use where it reads naturally."},
+    {"id": "E5", "name": "Brave Search URL submission", "note": "Brave runs its own index; submission is free and fast. Effect on AI citations is unmeasured."},
+    {"id": "E6", "name": "Presence in AI answers for brand and category prompts", "note": "Manual spot-check of ChatGPT, Perplexity, Gemini, Copilot and Google AI Overviews. Results vary by run, location and account; record, do not score."}
+  ]
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>SEO and AEO audit: https://www.example-studio.test (2026-12-11)</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5f5e5a;--line:#e4e1da;--card:#fff;--accent:#1f5f8b;
+--crit:#b3261e;--imp:#9a5b00;--pol:#4a5a6a;--ok:#1e6b3a;--chip:#f0ede6}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a8a69f;--line:#2e2d2a;--card:#1c1c1a;
+--accent:#7fb3d9;--crit:#f2867e;--imp:#e7b66a;--pol:#a9b6c3;--ok:#7fcf98;--chip:#262523}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 20px 64px}h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:16px;margin:0 0 6px}
+.meta{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.big{font-size:34px;font-weight:700;line-height:1}.small{font-size:13px;color:var(--muted)}
+.finding{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pol);border-radius:8px;padding:16px;margin:12px 0}
+.finding.critical{border-left-color:var(--crit)}.finding.important{border-left-color:var(--imp)}
+.chip{display:inline-block;background:var(--chip);border-radius:99px;padding:1px 9px;font-size:12px;margin:0 4px 4px 0;color:var(--muted)}
+.chip.critical{color:var(--crit)}.chip.important{color:var(--imp)}.chip.pass{color:var(--ok)}.chip.fail{color:var(--crit)}.chip.partial{color:var(--imp)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--accent);font-size:14px}
+pre{white-space:pre-wrap;background:var(--chip);padding:12px;border-radius:6px;font-size:13px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:700px){.cols{grid-template-columns:1fr}}
+ul,ol{padding-left:20px}a{color:var(--accent)}.note{background:var(--chip);border-radius:8px;padding:12px 14px;margin:12px 0}
+@media print{body{background:#fff;color:#000}.finding,.card{break-inside:avoid}details{display:block}details>*{display:block}}
+</style></head><body><main>
+<p class='meta'>Technical SEO and AEO audit</p><h1>https://www.example-studio.test</h1>
+<p class='meta'>2026-12-11 · Prepared by Your Agency Name · Platform: WordPress with a third-party booking engine</p>
+<p>A fictional example. The site is crawlable and mostly consistent, but one language version is invisible to crawlers that do not run JavaScript, its hreflang links do not point back, and an AI search crawler is blocked in robots.txt. Fixing those three items is most of the gain.</p>
+<div class='note'><strong>Before you start:</strong> Take a full backup of the site and the database before the developer starts.</div>
+<div class='grid'>
+<div class='card'><div class='small'>Overall</div><div class='big'>F</div><div class='small'>52% · 87% verified</div></div>
+<div class='card'><div class='small'>Crawling and indexing</div><div class='big'>F</div><div class='small'>28% · 89% verified</div></div>
+<div class='card'><div class='small'>One URL per page</div><div class='big'>C</div><div class='small'>77% · 100% verified</div></div>
+<div class='card'><div class='small'>Page signals</div><div class='big'>F</div><div class='small'>50% · 100% verified</div></div>
+<div class='card'><div class='small'>Structured data and entities</div><div class='big'>F</div><div class='small'>50% · 75% verified</div></div>
+<div class='card'><div class='small'>Answer readiness</div><div class='big'>D</div><div class='small'>67% · 100% verified</div></div>
+<div class='card'><div class='small'>Speed, mobile and security</div><div class='big'>C</div><div class='small'>75% · 67% verified</div></div>
+<div class='card'><div class='small'>International</div><div class='big'>F</div><div class='small'>43% · 100% verified</div></div>
+</div>
+<p class='small'>Grades cover verified checks only. “Verified” is the share of applicable checks that could be tested this run; the rest are listed under “Not scored”. Grades show where the biggest gains are. They are not a ranking forecast.</p>
+<h2>Findings</h2>
+<h3 style='margin-top:20px'>Critical (4)</h3>
+<div class='finding critical'><h3>The Georgian rooms page is empty for crawlers that do not run JavaScript</h3><span class='chip'>I5</span><span class='chip critical'>critical</span><span class='chip'>Developer</span><span class='chip'>Effort M</span>
+<p><strong>Why it matters:</strong> Many AI crawlers read only the HTML the server sends. If the text is added later by a script, they see an empty page and cannot quote it.</p>
+<p><strong>Evidence:</strong></p><ul><li>/ka/rooms.html: 0 words in raw HTML vs full text in the browser</li></ul>
+<p class='small'><strong>Where to fix:</strong> The page template or plugin that renders /ka/ pages client-side.</p>
+<details><summary>Prompt for an AI coding agent</summary><pre>Make /ka/rooms.html render its full text on the server. Done when `curl -s &lt;url&gt;` shows the room descriptions in the HTML.</pre></details>
+<p class='small'><strong>Done when:</strong> Raw HTML word count above 150 on the live URL.</p>
+</div>
+<div class='finding critical'><h3>hreflang links between language versions are one-way and use an invalid code</h3><span class='chip'>G1</span><span class='chip'>G2</span><span class='chip critical'>critical</span><span class='chip'>Developer</span><span class='chip'>Effort S</span>
+<p><strong>Why it matters:</strong> Search engines ignore hreflang pairs that do not confirm each other, so the wrong language can rank in each market.</p>
+<p><strong>Evidence:</strong></p><ul><li>/en/rooms.html lists /ka/rooms.html, which does not link back</li><li>hreflang=&#x27;english&#x27; is not a valid code</li><li>No x-default on any page</li><li>/ka/rooms.html has no html lang</li></ul>
+<p class='small'><strong>Where to fix:</strong> Multilingual plugin settings or the head template.</p>
+<details open><summary>Steps</summary><ol><li>Give every language version a full set of alternates, including itself.</li><li>Use ISO codes: en, ka (add a region only if you target one).</li><li>Add x-default pointing to the language-selector or main version.</li><li>Set html lang on every page to match.</li></ol></details>
+<p class='small'><strong>Done when:</strong> The crawl reports zero hreflang issues.</p>
+</div>
+<div class='finding critical'><h3>PerplexityBot is blocked in robots.txt</h3><span class='chip'>I2</span><span class='chip critical'>critical</span><span class='chip'>Decision needed</span><span class='chip'>Effort S</span>
+<p><strong>Why it matters:</strong> Perplexity fetches pages with this crawler to build its answers. Blocking it removes the site from those answers. Blocking training crawlers such as GPTBot is a separate choice.</p>
+<p><strong>Evidence:</strong></p><ul><li>robots.txt: User-agent: PerplexityBot / Disallow: /</li></ul>
+<details open><summary>Steps</summary><ol><li>Decide: should the site appear in Perplexity answers?</li><li>If yes, ask the developer to remove the PerplexityBot block.</li><li>Keep or remove the GPTBot block as a separate decision; it affects model training, not ChatGPT search.</li></ol></details>
+<p class='small'><strong>Done when:</strong> robots.txt allows PerplexityBot.</p>
+</div>
+<div class='finding critical'><h3>A &#x27;page not found&#x27; page answers 200 and sits in the sitemap</h3><span class='chip'>I4</span><span class='chip'>I3</span><span class='chip'>P5</span><span class='chip critical'>critical</span><span class='chip'>Developer</span><span class='chip'>Effort S</span>
+<p><strong>Why it matters:</strong> Search engines treat error pages that claim success as low-quality content, and dead sitemap entries teach them to trust the sitemap less.</p>
+<p><strong>Evidence:</strong></p><ul><li>/thin.html: status 200, title &#x27;Page not found&#x27;</li><li>/missing.html in the sitemap returns 404</li></ul>
+<details><summary>Prompt for an AI coding agent</summary><pre>Return a real 404 (or 410) for /thin.html, or redirect it with a 301 to the offers page. Remove /missing.html and /thin.html from the sitemap.</pre></details>
+<p class='small'><strong>Done when:</strong> Every sitemap URL returns 200 and is indexable.</p>
+</div>
+<h3 style='margin-top:20px'>Important (5)</h3>
+<div class='finding important'><h3>Search Console, Bing Webmaster Tools and IndexNow are not confirmed</h3><span class='chip'>I6</span><span class='chip'>I7</span><span class='chip important'>important</span><span class='chip'>Site owner</span><span class='chip'>Effort S</span>
+<p><strong>Why it matters:</strong> These are the only first-party views of what Google and Bing indexed. Bing&#x27;s index also feeds ChatGPT search and Copilot.</p>
+<p><strong>Evidence:</strong></p><ul><li>No access to either dashboard during the audit</li><li>No IndexNow key file at the site root</li></ul>
+<details open><summary>Steps</summary><ol><li>Open search.google.com/search-console, confirm the Domain property exists, and submit /sitemap.xml under Sitemaps.</li><li>Open bing.com/webmasters, choose Import from Google Search Console, and confirm the sitemap shows.</li><li>Install an IndexNow plugin (or ask the developer) so changed URLs are sent to Bing on publish.</li></ol></details>
+<p class='small'><strong>Done when:</strong> Both dashboards show the sitemap as &#x27;Success&#x27;.</p>
+</div>
+<div class='finding important'><h3>Titles, descriptions and headings are missing or repeated on 3 of 4 pages</h3><span class='chip'>P1</span><span class='chip'>P2</span><span class='chip'>P3</span><span class='chip'>U2</span><span class='chip'>P7</span><span class='chip'>X2</span><span class='chip important'>important</span><span class='chip'>Developer</span><span class='chip'>Effort M</span>
+<p><strong>Why it matters:</strong> Titles and descriptions are the search result itself. When they repeat, engines cannot tell pages apart and rewrite them, usually worse.</p>
+<p><strong>Evidence:</strong></p><ul><li>Two pages titled &#x27;Rooms&#x27;</li><li>2 pages without a meta description</li><li>2 pages with 0 or 2 H1s</li><li>Canonical with ?ref=nav on /en/rooms.html</li><li>3 pages without og:image or viewport</li></ul>
+<details><summary>Prompt for an AI coding agent</summary><pre>In the SEO plugin, set a unique title and 70-160 character description for each page. Fix the theme so each page has exactly one H1, a self-referencing canonical without query strings, og:image and a viewport meta tag.</pre></details>
+<p class='small'><strong>Done when:</strong> The crawl summary shows zero duplicates and zero missing fields.</p>
+</div>
+<div class='finding important'><h3>Structured data is broken on the homepage and missing on room pages</h3><span class='chip'>S3</span><span class='chip'>S2</span><span class='chip'>P6</span><span class='chip important'>important</span><span class='chip'>Developer</span><span class='chip'>Effort S</span>
+<p><strong>Why it matters:</strong> Markup that does not parse is ignored. Page-level schema tells engines what each page is, and alt text is the only way they know what an image shows.</p>
+<p><strong>Evidence:</strong></p><ul><li>Homepage BreadcrumbList block fails to parse</li><li>Room pages carry no JSON-LD</li><li>1 of 2 homepage images has no alt text</li></ul>
+<details><summary>Prompt for an AI coding agent</summary><pre>Fix the invalid BreadcrumbList JSON-LD in the homepage head. Add HotelRoom or Product markup with name, description, image and occupancy to each room page, matching the visible text. Add descriptive alt text to content images.</pre></details>
+<p class='small'><strong>Done when:</strong> Rich Results Test and validator.schema.org show no errors on the homepage and one room page.</p>
+</div>
+<div class='finding important'><h3>The booking engine subdomain can be indexed</h3><span class='chip'>U5</span><span class='chip important'>important</span><span class='chip'>Site owner</span><span class='chip'>Effort S</span>
+<p><strong>Why it matters:</strong> Booking-step pages have nothing to rank and can compete with the main site for the brand name.</p>
+<p><strong>Evidence:</strong></p><ul><li>booking subdomain returns 200 with no noindex and no robots.txt block</li></ul>
+<details open><summary>Steps</summary><ol><li>Ask the booking engine provider to add noindex (meta or X-Robots-Tag) to all booking-step pages.</li><li>Keep the main site&#x27;s links to the booking engine as they are.</li></ol></details>
+<p class='small'><strong>Done when:</strong> The crawl&#x27;s extra-host check reports the booking URL as not indexable.</p>
+</div>
+<div class='finding important'><h3>Room pages do not answer the questions guests ask before booking</h3><span class='chip'>A2</span><span class='chip'>A3</span><span class='chip'>A4</span><span class='chip'>P4</span><span class='chip important'>important</span><span class='chip'>Site owner</span><span class='chip'>Effort M</span>
+<p><strong>Why it matters:</strong> Search engines and AI tools quote pages that state facts plainly. A page that only says &#x27;Rooms&#x27; gives them nothing to quote and no reason to send visitors.</p>
+<p><strong>Evidence:</strong></p><ul><li>Room pages under 50 words with no sizes, bed types or policies</li><li>No About page</li><li>3 dead-end pages</li></ul>
+<details open><summary>Steps</summary><ol><li>List the 5 questions guests ask most often (size, beds, view, cancellation, breakfast).</li><li>Answer each in one or two sentences on the room page, with real numbers.</li><li>Add an About page naming who runs the property.</li><li>Link each room page to the other rooms and the booking page.</li></ol></details>
+<p class='small'><strong>Done when:</strong> Each room page has more than 150 words of specific text and at least 3 internal links.</p>
+</div>
+<h2>Action plan</h2><div class='cols'>
+<div class='card'><h3>Developer or AI coding agent</h3><ol><li>hreflang links between language versions are one-way and use an invalid code <span class='small'>· critical · S</span></li><li>A &#x27;page not found&#x27; page answers 200 and sits in the sitemap <span class='small'>· critical · S</span></li><li>The Georgian rooms page is empty for crawlers that do not run JavaScript <span class='small'>· critical · M</span></li><li>Structured data is broken on the homepage and missing on room pages <span class='small'>· important · S</span></li><li>Titles, descriptions and headings are missing or repeated on 3 of 4 pages <span class='small'>· important · M</span></li></ol></div>
+<div class='card'><h3>Site owner (logins and decisions)</h3><ol><li>PerplexityBot is blocked in robots.txt <span class='small'>· critical · S</span></li><li>Search Console, Bing Webmaster Tools and IndexNow are not confirmed <span class='small'>· important · S</span></li><li>The booking engine subdomain can be indexed <span class='small'>· important · S</span></li><li>Room pages do not answer the questions guests ask before booking <span class='small'>· important · M</span></li></ol></div></div>
+<h2>Working well: keep it</h2><ul><li>One host, one redirect hop.</li><li>Valid Hotel entity with logo and sameAs on the homepage.</li><li>Homepage opens with a direct, specific answer.</li></ul>
+<h2>Rules for every new page</h2><ul><li>Unique title and 70-160 character description before publishing.</li><li>Exactly one H1; first paragraph answers the page&#x27;s main question.</li><li>Every language version linked with reciprocal hreflang.</li><li>Room and service pages state sizes, prices or ranges, and policies in text.</li></ul>
+<h2>Experimental signals (reported, not scored)</h2><p class='small'>These may help with AI answer engines, but there is no confirmed evidence yet. They do not affect the grade.</p><table><tr><th>Item</th><th>Status</th><th>Note</th></tr>
+<tr><td>llms.txt / llms-full.txt</td><td>llms.txt present (1 line); llms-full.txt missing</td><td>Unofficial proposal. No major search or answer engine has confirmed using it as a ranking or citation signal. Cheap to add; report, do not score.</td></tr>
+<tr><td>FAQPage / HowTo markup</td><td>No FAQPage markup</td><td>Google limited FAQ rich results to a small set of authoritative sites in 2023 and retired HowTo rich results. The visible Q&amp;A content is what matters (scored in A4).</td></tr>
+<tr><td>Question-phrased H2 headings</td><td>100% of H2s are questions on crawled pages</td><td>Plausible for matching conversational queries; no controlled evidence. Use where it reads naturally.</td></tr>
+</table>
+<h2>All checks</h2><table><tr><th>ID</th><th>Check</th><th>Result</th><th>Note</th></tr>
+<tr><td>I1</td><td>robots.txt loads and does not block important pages <span class='small'>· critical, documented</span></td><td><span class='chip pass'>pass</span></td><td class='small'>robots.txt loads, 138 bytes, lists the sitemap.</td></tr>
+<tr><td>I2</td><td>Search and AI-search crawlers can reach the site <span class='small'>· critical, documented</span></td><td><span class='chip fail'>fail</span></td><td class='small'>PerplexityBot disallowed in robots.txt. GPTBot (training) also blocked: recorded as a decision, not scored.</td></tr>
+<tr><td>I3</td><td>XML sitemap lists only live, indexable, canonical URLs <span class='small'>· critical, documented</span></td><td><span class='chip partial'>partial</span></td><td class='small'>1 of 5 sitemap URLs returns 404; 1 entry has no lastmod.</td></tr>
+<tr><td>I4</td><td>No accidental noindex, error pages or soft 404s <span class='small'>· critical, documented</span></td><td><span class='chip fail'>fail</span></td><td class='small'>/thin.html returns 200 with a &#x27;page not found&#x27; message (soft 404).</td></tr>
+<tr><td>I5</td><td>Main content is in the server HTML <span class='small'>· critical, documented</span></td><td><span class='chip fail'>fail</span></td><td class='small'>/ka/rooms.html has 0 words in raw HTML; text is injected by JavaScript.</td></tr>
+<tr><td>I6</td><td>Google Search Console and Bing Webmaster Tools verified, sitemap submitted <span class='small'>· important, documented</span></td><td><span class='chip unconfirmed'>unconfirmed</span></td><td class='small'>Needs the owner&#x27;s Search Console and Bing Webmaster Tools logins.</td></tr>
+<tr><td>I7</td><td>IndexNow notifies Bing of changes <span class='small'>· polish, documented</span></td><td><span class='chip fail'>fail</span></td><td class='small'>No IndexNow key file or plugin found.</td></tr>
+<tr><td>U1</td><td>One host and HTTPS, every variant redirects in one hop <span class='small'>· critical, documented</span></td><td><span class='chip pass'>pass</span></td><td class='small'>http and apex redirect to https://www in one 301 hop.</td></tr>
+<tr><td>U2</td><td>Self-referencing absolute canonical on every indexable page <span class='small'>· critical, documented</span></td><td><span class='chip partial'>partial</span></td><td class='small'>1 canonical carries ?ref=nav; 1 page has none.</td></tr>
+<tr><td>U3</td><td>Permanent redirects, no chains, old URLs do not 404 <span class='small'>· important, documented</span></td><td><span class='chip na'>na</span></td><td class='small'>No previous sitemap supplied; first audit.</td></tr>
+<tr><td>U4</td><td>Parameters, trailing slashes and case do not create duplicates <span class='small'>· important, documented</span></td><td><span class='chip pass'>pass</span></td><td class='small'>Trailing-slash and uppercase variants redirect to the canonical form.</td></tr>
+<tr><td>U5</td><td>App, login, staging and booking subdomains kept out of the index <span class='small'>· important, documented</span></td><td><span class='chip partial'>partial</span></td><td class='small'>Booking engine subdomain is indexable; it carries no noindex.</td></tr>
+<tr><td>U6</td><td>og:url matches the canonical <span class='small'>· polish, consensus</span></td><td><span class='chip pass'>pass</span></td><td class='small'></td></tr>
+<tr><td>P1</td><td>Unique, descriptive titles <span class='small'>· important, documented</span></td><td><span class='chip partial'>partial</span></td><td class='small'>Two pages share the title &#x27;Rooms&#x27;.</td></tr>
+<tr><td>P2</td><td>Unique meta descriptions that summarise the page <span class='small'>· important, documented</span></td><td><span class='chip partial'>partial</span></td><td class='small'>2 of 4 pages missing a description; 1 equals its title.</td></tr>
+<tr><td>P3</td><td>One H1 and a logical heading outline <span class='small'>· important, consensus</span></td><td><span class='chip partial'>partial</span></td><td class='small'>2 pages have two or zero H1s.</td></tr>
+<tr><td>P4</td><td>Internal links: no orphans, no dead ends, key pages close to home <span class='small'>· important, documented</span></td><td><span class='chip partial'>partial</span></td><td class='small'>3 dead-end pages with 2 or fewer internal links out.</td></tr>
+<tr><td>P5</td><td>Thin and near-duplicate pages filled, merged or noindexed <span class='small'>· important, documented</span></td><td><span class='chip partial'>partial</span></td><td class='small'>Thin offers page.</td></tr>
+<tr><td>P6</td><td>Descriptive alt text on content images <span class='small'>· polish, documented</span></td><td><span class='chip partial'>partial</span></td><td class='small'>1 of 2 images has no alt.</td></tr>
+<tr><td>P7</td><td>Page-specific social preview (og:title, og:description, og:image) <span class='small'>· polish, consensus</span></td><td><span class='chip fail'>fail</span></td><td class='small'>3 of 4 pages have no og:image.</td></tr>
+<tr><td>P8</td><td>Short, readable URLs <span class='small'>· polish, documented</span></td><td><span class='chip pass'>pass</span></td><td class='small'></td></tr>
+<tr><td>S1</td><td>Organization, LocalBusiness or Person entity with logo, contact and sameAs <span class='small'>· important, documented</span></td><td><span class='chip pass'>pass</span></td><td class='small'>Hotel entity with logo, address and sameAs on the homepage.</td></tr>
+<tr><td>S2</td><td>Page-type schema that matches the visible content <span class='small'>· important, documented</span></td><td><span class='chip partial'>partial</span></td><td class='small'>No schema on room pages.</td></tr>
+<tr><td>S3</td><td>All JSON-LD parses and validates <span class='small'>· important, documented</span></td><td><span class='chip fail'>fail</span></td><td class='small'>BreadcrumbList block on the homepage is invalid JSON.</td></tr>
+<tr><td>S4</td><td>Entity facts (name, address, phone, prices, hours) consistent everywhere <span class='small'>· important, consensus</span></td><td><span class='chip unconfirmed'>unconfirmed</span></td><td class='small'>Compare the address and phone on the Google Business Profile with the site.</td></tr>
+<tr><td>A1</td><td>Direct answer first under the H1 and key headings <span class='small'>· important, consensus</span></td><td><span class='chip pass'>pass</span></td><td class='small'>Homepage hero names what, where and for whom in the first sentence.</td></tr>
+<tr><td>A2</td><td>Visible author or company, dates, About and Contact pages <span class='small'>· important, documented</span></td><td><span class='chip partial'>partial</span></td><td class='small'>Contact page exists; no About page.</td></tr>
+<tr><td>A3</td><td>Specific, sourced claims and first-hand detail <span class='small'>· important, consensus</span></td><td><span class='chip partial'>partial</span></td><td class='small'>Room pages give no sizes, bed types or policies.</td></tr>
+<tr><td>A4</td><td>Real customer questions answered on the page <span class='small'>· important, consensus</span></td><td><span class='chip partial'>partial</span></td><td class='small'>One guest question answered on the homepage; room pages answer none.</td></tr>
+<tr><td>A5</td><td>Content in self-contained chunks: descriptive headings, lists, tables <span class='small'>· polish, consensus</span></td><td><span class='chip pass'>pass</span></td><td class='small'></td></tr>
+<tr><td>X1</td><td>Core Web Vitals in the good range on mobile <span class='small'>· important, documented</span></td><td><span class='chip unconfirmed'>unconfirmed</span></td><td class='small'>PageSpeed API quota exceeded this run; check pagespeed.web.dev.</td></tr>
+<tr><td>X2</td><td>Mobile-ready layout (viewport, tap targets, no horizontal scroll) <span class='small'>· important, documented</span></td><td><span class='chip partial'>partial</span></td><td class='small'>3 pages have no viewport meta tag.</td></tr>
+<tr><td>X3</td><td>HTTPS everywhere, valid certificate, no mixed content <span class='small'>· important, documented</span></td><td><span class='chip pass'>pass</span></td><td class='small'>Valid certificate; no mixed content found.</td></tr>
+<tr><td>G1</td><td>hreflang: valid codes, self-reference, return links, x-default <span class='small'>· critical, documented</span></td><td><span class='chip fail'>fail</span></td><td class='small'>/en/rooms links to /ka/rooms, no return link; invalid code &#x27;english&#x27;; no x-default.</td></tr>
+<tr><td>G2</td><td>html lang matches each page&#x27;s language <span class='small'>· important, consensus</span></td><td><span class='chip partial'>partial</span></td><td class='small'>/ka/rooms has no html lang.</td></tr>
+<tr><td>G3</td><td>Every language version is crawlable: no forced IP or browser-language redirects <span class='small'>· important, documented</span></td><td><span class='chip pass'>pass</span></td><td class='small'>No IP-based redirects observed.</td></tr>
+<tr><td>M1</td><td>Analytics on every page, with AI referrers visible <span class='small'>· important, consensus</span></td><td><span class='chip unconfirmed'>unconfirmed</span></td><td class='small'>Analytics tag present; ask whether AI referrers have their own channel group.</td></tr>
+<tr><td>M2</td><td>Key conversions tracked and attributed by channel <span class='small'>· important, consensus</span></td><td><span class='chip unconfirmed'>unconfirmed</span></td><td class='small'>Booking confirmations happen on the booking engine domain; cross-domain tracking not verified.</td></tr>
+</table>
+<h2>Not scored this run</h2><ul><li><strong>I6</strong> Google Search Console and Bing Webmaster Tools verified, sitemap submitted: unconfirmed. Needs the owner&#x27;s Search Console and Bing Webmaster Tools logins.</li><li><strong>U3</strong> Permanent redirects, no chains, old URLs do not 404: na. No previous sitemap supplied; first audit.</li><li><strong>S4</strong> Entity facts (name, address, phone, prices, hours) consistent everywhere: unconfirmed. Compare the address and phone on the Google Business Profile with the site.</li><li><strong>X1</strong> Core Web Vitals in the good range on mobile: unconfirmed. PageSpeed API quota exceeded this run; check pagespeed.web.dev.</li><li><strong>M1</strong> Analytics on every page, with AI referrers visible: unconfirmed. Analytics tag present; ask whether AI referrers have their own channel group.</li><li><strong>M2</strong> Key conversions tracked and attributed by channel: unconfirmed. Booking confirmations happen on the booking engine domain; cross-domain tracking not verified.</li></ul>
+<h2>Method and limits</h2><ul><li>Raw-HTML crawl of 5 URLs from the sitemap; JavaScript rendering checked by hand on the sample pages.</li><li>Core Web Vitals not measured this run (API quota).</li></ul>
+<p class='note'><strong>Next audit:</strong> 2026-12-18. Search engines need days to weeks to recrawl; judge results on the follow-up, not the day after the fix.</p>
+</main></body></html>
