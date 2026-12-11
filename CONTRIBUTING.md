@@ -14,7 +14,7 @@ Corrections and additions to `references/platforms.md` are very welcome. Name th
 
 ## Code
 
-- Python 3.8+, standard library only, so the scripts run anywhere an agent runs.
+- Python 3.9+, standard library only, so the scripts run anywhere an agent runs.
 - The crawler stays read-only (GET requests only) and polite by default.
 - Run `python3 -m unittest discover tests` before opening a pull request.
 

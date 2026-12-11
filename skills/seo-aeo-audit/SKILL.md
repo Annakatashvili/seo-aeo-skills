@@ -23,7 +23,7 @@ Find what stops a site from being crawled, indexed, trusted and quoted, prove it
 - `references/platforms.md`: where each fix lives on WordPress, Shopify, Wix, Squarespace, Webflow, Framer, custom code and third-party booking or checkout systems.
 - `references/data-sources.md`: which data source to use for each check, fallbacks, and data-handling rules.
 - `references/findings-schema.md` and `references/findings.example.json`: the format the report is built from.
-- `scripts/crawl.py`: read-only crawler (raw HTML, standard library Python 3.8+).
+- `scripts/crawl.py`: read-only crawler (raw HTML, standard library Python 3.9+).
 - `scripts/report.py`: validates findings, computes grades, renders `report.html` and `handoff.md`.
 
 ## Step 1: Scope (one message, then proceed)

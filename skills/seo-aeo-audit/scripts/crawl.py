@@ -2,7 +2,7 @@
 """Crawl a site's raw HTML and collect technical SEO / AEO evidence.
 
 Sees each page the way a crawler that does not run JavaScript sees it. Read-only:
-it sends GET requests and writes one JSON file. Python 3.8+, standard library only.
+it sends GET requests and writes one JSON file. Python 3.9+, standard library only.
 
 Examples:
     python3 crawl.py https://example.com --out evidence/crawl.json

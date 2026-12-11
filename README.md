@@ -39,7 +39,7 @@ To install for one project only, copy the skills into that project's `.claude/sk
 
 **Other agents (Codex, Cursor and similar):** point the agent to the skill's `SKILL.md`, or copy the `skills/` folder to wherever your agent loads skills from.
 
-Requirements: Python 3.8+ for the scripts (standard library only). The audit needs outbound web access from wherever the agent runs.
+Requirements: Python 3.9+ for the scripts (standard library only). The audit needs outbound web access from wherever the agent runs.
 
 ## Use
 
